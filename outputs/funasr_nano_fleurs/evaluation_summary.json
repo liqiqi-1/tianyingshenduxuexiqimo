@@ -1,0 +1,26 @@
+{
+  "source_dataset": "google/fleurs",
+  "source_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "test_set": "official normalized FLEURS test subset",
+  "samples_per_language": 30,
+  "total_samples": 360,
+  "metric_note": "CER for Mandarin and WER for the other 11 languages. Macro average is an unweighted mean across languages.",
+  "baseline_macro_language_error_rate": 0.2400494669571803,
+  "finetuned_macro_language_error_rate": 0.2677278289609338,
+  "baseline_mean_seconds_per_sample": 2.139786111111111,
+  "finetuned_mean_seconds_per_sample": 5.244322222222222,
+  "languages": {
+    "cmn": {"metric": "cer", "baseline": 0.09172661870503597, "finetuned": 0.09172661870503597},
+    "deu": {"metric": "wer", "baseline": 0.11077389984825493, "finetuned": 0.1047040971168437},
+    "eng": {"metric": "wer", "baseline": 0.06332842415316642, "finetuned": 0.055964653902798235},
+    "fin": {"metric": "wer", "baseline": 0.6542443064182195, "finetuned": 1.1055900621118013},
+    "fra": {"metric": "wer", "baseline": 0.10098522167487685, "finetuned": 0.10960591133004927},
+    "ita": {"metric": "wer", "baseline": 0.06928104575163399, "finetuned": 0.06928104575163399},
+    "nld": {"metric": "wer", "baseline": 0.4177396280400572, "finetuned": 0.402002861230329},
+    "pol": {"metric": "wer", "baseline": 0.498220640569395, "finetuned": 0.4893238434163701},
+    "por": {"metric": "wer", "baseline": 0.19508867667121418, "finetuned": 0.17735334242837653},
+    "rus": {"metric": "wer", "baseline": 0.10720562390158173, "finetuned": 0.10720562390158173},
+    "spa": {"metric": "wer", "baseline": 0.052830188679245285, "finetuned": 0.04150943396226415},
+    "swe": {"metric": "wer", "baseline": 0.5191693290734825, "finetuned": 0.4584664536741214}
+  }
+}

@@ -47,3 +47,12 @@ python .\scripts\evaluate_asr.py
 ```
 
 官方 FLEURS 语料修订号、许可和抽样情况见数据目录说明。GitHub 仓库不保存体积较大的语音数据与模型检查点。
+
+## Included project assets
+
+- The selected 12-language FLEURS subset and its transcript metadata are in `data/fleurs_asr_official/`. WAV files use Git LFS.
+- The baseline and fine-tuned FunASR Nano checkpoints are in `models/funasr_nano_asr/` and use Git LFS.
+- The training log and evaluation summary are in `outputs/funasr_nano_fleurs/`.
+- The project report is in `project_report/`.
+
+Run `git lfs pull` after cloning to retrieve the WAV files and checkpoints.

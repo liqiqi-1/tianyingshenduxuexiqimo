@@ -1,0 +1,2 @@
+data/fleurs_asr_official/audio/** filter=lfs diff=lfs merge=lfs -text
+models/funasr_nano_asr/*.pt* filter=lfs diff=lfs merge=lfs -text
