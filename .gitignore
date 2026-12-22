@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.idea/
+.playwright-mcp/
+outputs/
+models/**/model.pt*
+models/**/*.safetensors
+data/fleurs_asr_official/audio/
+data/fleurs_asr_official/source/
+data/funasr_asr/

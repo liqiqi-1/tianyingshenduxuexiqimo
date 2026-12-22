@@ -1,0 +1,321 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a24">
+    <title>NORDLINE 客服台</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="会话导航" data-copy-aria="nav_label">
+        <a class="brand" href="/" aria-label="NORDLINE 客服台首页" data-copy-aria="brand_home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M10 10.5h20v15H18l-6 5v-5h-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M15 16h10M15 20h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>NORDLINE</strong>
+            <span>CX operations</span>
+          </span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-symbol" aria-hidden="true">N</span>
+          <span class="workspace-copy">
+            <strong data-copy="workspace">演示商店</strong>
+            <span data-copy="workspace_state">本地演示环境</span>
+          </span>
+        </div>
+
+        <button class="new-chat-button" id="new-chat" type="button" data-copy-aria="new_chat">
+          <span aria-hidden="true">＋</span>
+          <span data-copy="new_chat">新建会话</span>
+        </button>
+
+        <section class="queue-section" aria-labelledby="queue-title">
+          <div class="section-heading">
+            <h2 id="queue-title">工作队列</h2>
+            <span class="queue-region">演示 · EU</span>
+          </div>
+          <div class="queue-list">
+            <div class="queue-item is-active">
+              <span class="queue-icon queue-icon-inbox" aria-hidden="true"></span>
+              <span class="queue-item-copy"><strong>待处理</strong><small>需要及时响应</small></span>
+              <b>12</b>
+            </div>
+            <div class="queue-item">
+              <span class="queue-icon queue-icon-clock" aria-hidden="true"></span>
+              <span class="queue-item-copy"><strong>SLA 临界</strong><small>15 分钟内到期</small></span>
+              <b class="is-warning">03</b>
+            </div>
+            <div class="queue-item">
+              <span class="queue-icon queue-icon-check" aria-hidden="true"></span>
+              <span class="queue-item-copy"><strong>今日已解决</strong><small>跨境订单支持</small></span>
+              <b class="is-muted">48</b>
+            </div>
+          </div>
+        </section>
+
+        <section class="history-section" aria-labelledby="history-title">
+          <div class="section-heading">
+            <h2 id="history-title" data-copy="history">最近会话</h2>
+            <span id="history-count" class="history-count">0</span>
+          </div>
+          <div class="history-list" id="history-list"></div>
+          <p class="history-empty" id="history-empty" data-copy="history_empty">还没有其他会话</p>
+        </section>
+
+        <div class="sidebar-bottom">
+          <div class="profile-avatar" aria-hidden="true">LC</div>
+          <div class="profile-copy">
+            <strong>Lina Chen</strong>
+            <span>欧洲客服 · 演示账号</span>
+          </div>
+          <button class="icon-button clear-history" id="clear-history" type="button" aria-label="清空记录" title="清空记录" data-copy-aria="clear_history" data-copy-title="clear_history">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 6h11M8 6V4.5h4V6m2.5 0-.6 9.5H6.1L5.5 6m2.7 2.2v4.8m3.6-4.8v4.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span class="breadcrumb-home" aria-hidden="true">⌂</span>
+            <span data-copy="workspace">演示商店</span>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <strong data-copy="session_label">演示会话</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="service-status" role="status"><i class="status-dot" aria-hidden="true"></i><span id="service-status-label">正在连接</span></span>
+            <label class="language-filter" for="customer-language">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.1" stroke="currentColor" stroke-width="1.25"/><path d="M3.2 10h13.6M10 2.9c1.8 1.9 2.7 4.3 2.7 7.1s-.9 5.2-2.7 7.1C8.2 15.2 7.3 12.8 7.3 10s.9-5.2 2.7-7.1Z" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+              <span data-copy="language_label">来访语种</span>
+              <select id="customer-language" aria-label="来访语种"></select>
+              <span class="language-chevron" aria-hidden="true">⌄</span>
+            </label>
+            <div class="topbar-agent" aria-label="当前客服">
+              <span class="topbar-agent-avatar">LC</span>
+              <span><strong>Lina</strong><small>Agent</small></span>
+            </div>
+          </div>
+        </header>
+        <nav class="compact-session-nav" aria-label="会话操作">
+          <button class="toolbar-button" id="compact-new-chat" type="button" data-copy="new_chat">新建会话</button>
+          <button class="toolbar-button" id="open-history" type="button" aria-haspopup="dialog"><span data-copy="history">最近会话</span> <span id="compact-history-count">0</span></button>
+        </nav>
+
+        <div class="workspace-grid">
+          <section class="conversation-panel" aria-label="会话内容">
+            <div class="conversation-toolbar">
+              <div class="session-heading">
+                <span class="session-heading-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 4.5h13v9h-7l-3.5 2.4v-2.4h-2.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.5 7.5h7M6.5 10.3h4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </span>
+                <span><strong>客户会话</strong><small id="session-assignee">未分配</small></span>
+              </div>
+              <div class="conversation-actions">
+                <button class="toolbar-button" id="assign-session" type="button" aria-haspopup="dialog">分配</button>
+                <button type="button" class="session-menu" id="clear-current" aria-label="清空当前会话" title="清空当前会话" data-copy-aria="clear_session" data-copy-title="clear_session">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="4.5" cy="10" r="1" fill="currentColor"/>
+                    <circle cx="10" cy="10" r="1" fill="currentColor"/>
+                    <circle cx="15.5" cy="10" r="1" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="conversation-scroll" id="conversation-scroll" aria-live="polite">
+              <div class="welcome-block" id="welcome-block">
+                <div class="welcome-eyebrow"><i></i> 客服工作台 <span>·</span> 多语种支持</div>
+                <div class="welcome-mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M11 11.5h26v19H22l-8 6v-6h-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M17 19h14M17 24h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="welcome-copy">
+                  <h2 data-copy="welcome">下午好。今天有什么可以帮您？</h2>
+                  <p data-copy="welcome_detail">输入顾客的问题，或点击麦克风录音并识别语音。示例问题可直接点选。</p>
+                </div>
+                <div class="suggestion-block">
+                  <span data-copy="suggestions">常见问题</span>
+                  <div class="suggestion-list" id="suggestion-list"></div>
+                </div>
+              </div>
+              <div class="message-list" id="message-list"></div>
+              <div id="pending-row" class="pending-row" hidden>
+                <div class="pending-avatar" aria-hidden="true">N</div>
+                <div class="pending-content">
+                  <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span id="pending-message" data-copy="busy">正在整理问题并匹配商品与订单资料…</span>
+                </div>
+                <button type="button" class="cancel-request" id="cancel-request" data-copy="cancel">取消处理</button>
+              </div>
+              <div id="error-row" class="error-row" hidden role="alert">
+                <span class="error-mark" aria-hidden="true">!</span>
+                <div class="error-copy">
+                  <strong data-copy="error_title">这条消息没有处理完成</strong>
+                  <p id="error-message"></p>
+                </div>
+                <button type="button" class="retry-button" id="retry-button" data-copy="retry">重试</button>
+              </div>
+            </div>
+
+            <form class="composer" id="chat-form">
+              <label class="sr-only" for="message-input" data-copy="composer_placeholder">写下您的问题…</label>
+              <textarea id="message-input" rows="2" maxlength="1200" data-copy-placeholder="composer_placeholder" placeholder="写下您的问题…"></textarea>
+              <div class="attachment-draft" id="attachment-draft" hidden>
+                <span id="attachment-name"></span>
+                <button class="toolbar-button" id="remove-attachment" type="button" data-copy="attachment_remove">移除附件</button>
+              </div>
+              <input id="attachment-input" type="file" accept="image/png,image/jpeg,application/pdf,text/plain,audio/*,.png,.jpg,.jpeg,.pdf,.txt,.aac,.flac,.m4a,.mp3,.ogg,.opus,.wav,.webm" hidden>
+              <div class="composer-footer">
+                <div class="composer-tools">
+                  <button class="speech-input-button" id="speech-input" type="button" title="语音输入" aria-label="语音输入" data-copy-title="voice_demo" data-copy-aria="voice_demo">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="3" width="6" height="10" rx="3" stroke="currentColor" stroke-width="1.45"/><path d="M4.8 9.5a5.2 5.2 0 0 0 10.4 0M10 14.7v2.5m-2.4 0h4.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+                    <span data-copy="voice_demo">语音输入</span>
+                  </button>
+                  <button class="attach-button" id="choose-attachment" type="button" title="添加图片、PDF 或文本（最大 512 KB），或添加语音文件（最大 16 MB、25 秒）" data-copy="attachment_label">添加附件</button>
+                  <span class="speech-input-state" id="speech-input-state" aria-live="polite" hidden></span>
+                </div>
+                <div class="composer-submit">
+                  <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+                  <span class="input-count" id="input-count">0 / 1200</span>
+                  <button class="send-button" id="send-button" type="submit">
+                    <span data-copy="send">发送</span>
+                    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M3.5 9h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <aside class="details-panel" aria-labelledby="details-title">
+            <div class="details-heading">
+              <div>
+                <span class="panel-kicker">Customer context</span>
+                <h2 id="details-title" data-copy="right_title">客户与订单</h2>
+              </div>
+              <div class="context-actions">
+                <span class="detail-state ready" id="detail-state" data-copy="status_ready">可接收消息</span>
+              </div>
+            </div>
+            <p class="details-hint" id="details-hint" data-copy="right_hint">发送消息后显示识别与检索信息</p>
+
+            <section class="customer-card" id="customer-card" aria-label="订单客户" hidden>
+              <div class="customer-avatar" id="customer-avatar" aria-hidden="true"></div>
+              <div class="customer-copy"><strong id="customer-name"></strong><span id="customer-destination"></span></div>
+              <span class="customer-tier">演示客户</span>
+            </section>
+
+            <div class="context-divider"><span>本轮识别</span></div>
+            <dl class="request-details">
+              <div>
+                <dt data-copy="detected_language">识别语种</dt>
+                <dd id="detected-language">—</dd>
+              </div>
+              <div>
+                <dt data-copy="intent">问题类型</dt>
+                <dd id="detected-intent">—</dd>
+              </div>
+              <div>
+                <dt data-copy="source">答复来源</dt>
+                <dd id="reply-source">—</dd>
+              </div>
+            </dl>
+
+            <section class="order-section" aria-labelledby="order-section-title">
+              <div class="order-section-heading">
+                <div><span class="panel-kicker">演示订单资料</span><h3 id="order-section-title" data-order="title">订单摘要</h3></div>
+                <span class="sample-order-mark">演示资料</span>
+              </div>
+
+              <p class="order-status" id="order-status" role="status"><span id="order-status-label">正在载入演示订单…</span><button class="retry-button" id="order-retry" type="button" hidden>重试</button></p>
+              <div class="order-card" hidden>
+                <div class="order-product">
+                  <div class="product-visual" aria-hidden="true">
+                    <svg id="product-icon" viewBox="0 0 72 78" fill="none" aria-hidden="true"></svg>
+                  </div>
+                  <div class="order-product-copy">
+                    <strong id="order-item">North Ridge 三层冲锋衣</strong>
+                    <span id="order-variant">杜松绿 · M 码 · 1 件</span>
+                  </div>
+                </div>
+
+                <div class="order-price-row">
+                  <div class="order-reference">
+                    <span class="order-reference-label" id="order-reference-label">订单号</span>
+                    <strong id="order-number">NL-482913</strong>
+                    <span id="order-tax-note">含 VAT</span>
+                  </div>
+                  <strong id="order-amount">€149.00</strong>
+                </div>
+
+                <dl class="order-fields" id="order-fields">
+                  <div><dt data-copy="customer">顾客</dt><dd id="order-customer">示例顾客 · Mina Chen</dd></div>
+                  <div><dt data-copy="ship_to">配送至</dt><dd id="order-destination">Berlin, Germany</dd></div>
+                  <div><dt data-copy="carrier">承运商</dt><dd id="order-carrier">DHL Express</dd></div>
+                  <div><dt data-copy="tracking">运单号</dt><dd id="order-tracking">JD014600006281</dd></div>
+                  <div><dt data-copy="payment">付款方式</dt><dd id="order-payment">Visa ···· 0482 · 已付款</dd></div>
+                </dl>
+
+                <div class="shipping-progress">
+                  <div class="shipping-progress-head">
+                    <div class="shipping-progress-copy">
+                      <strong id="shipment-title" data-copy="shipment_title">跨境配送轨迹</strong>
+                      <span id="shipment-status">已完成清关 · 法兰克福枢纽</span>
+                    </div>
+                    <span class="delivery-estimate" id="delivery-estimate">预计 12 月 20 日送达</span>
+                  </div>
+                  <ol class="shipping-timeline" id="shipping-timeline"></ol>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <dialog class="workspace-dialog" id="history-dialog" aria-labelledby="compact-history-title">
+      <div class="dialog-heading">
+        <h2 id="compact-history-title">最近会话</h2>
+        <form method="dialog"><button class="toolbar-button" autofocus>关闭</button></form>
+      </div>
+      <div class="history-list" id="compact-history-list"></div>
+        <p id="compact-history-empty" data-copy="history_empty">还没有其他会话</p>
+    </dialog>
+    <dialog class="workspace-dialog" id="assignment-dialog" aria-labelledby="assignment-title">
+      <form id="assignment-form">
+        <h2 id="assignment-title">分配会话</h2>
+        <p>分配记录保存在当前浏览器。</p>
+        <label for="assignee">负责人</label>
+        <select id="assignee" autofocus>
+          <option value="">未分配</option>
+          <option value="lina">Lina Chen · 欧洲客服</option>
+          <option value="jonas">Jonas Weber · 售后客服</option>
+        </select>
+        <div class="dialog-actions">
+          <button class="toolbar-button" id="cancel-assignment" type="button">取消</button>
+          <button class="send-button" type="submit">保存分配</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="app-fatal" class="app-fatal" role="alert" hidden>
+      <strong>页面暂时无法正常工作</strong>
+      <p id="app-fatal-message">请刷新页面后重试。</p>
+      <button id="app-fatal-reload" type="button">刷新页面</button>
+    </div>
+  </body>
+</html>
+
+

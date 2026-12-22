@@ -1,0 +1,128 @@
+{
+  "dataset": "google/fleurs",
+  "source_url": "https://huggingface.co/datasets/google/fleurs",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "attribution": "Conneau et al., FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech.",
+  "paper_url": "https://arxiv.org/abs/2205.12446",
+  "languages": {
+    "cmn": "cmn_hans_cn",
+    "deu": "de_de",
+    "eng": "en_us",
+    "fin": "fi_fi",
+    "fra": "fr_fr",
+    "ita": "it_it",
+    "nld": "nl_nl",
+    "pol": "pl_pl",
+    "por": "pt_br",
+    "rus": "ru_ru",
+    "spa": "es_419",
+    "swe": "sv_se"
+  },
+  "split_counts": {
+    "train": {
+      "cmn": 240,
+      "deu": 240,
+      "eng": 240,
+      "fin": 240,
+      "fra": 240,
+      "ita": 240,
+      "nld": 240,
+      "pol": 240,
+      "por": 240,
+      "rus": 240,
+      "spa": 240,
+      "swe": 240
+    },
+    "valid": {
+      "cmn": 30,
+      "deu": 30,
+      "eng": 30,
+      "fin": 30,
+      "fra": 30,
+      "ita": 30,
+      "nld": 30,
+      "pol": 30,
+      "por": 30,
+      "rus": 30,
+      "spa": 30,
+      "swe": 30
+    },
+    "test": {
+      "cmn": 30,
+      "deu": 30,
+      "eng": 30,
+      "fin": 30,
+      "fra": 30,
+      "ita": 30,
+      "nld": 30,
+      "pol": 30,
+      "por": 30,
+      "rus": 30,
+      "spa": 30,
+      "swe": 30
+    }
+  },
+  "total_utterances": 3600,
+  "official_transcript_fields": {
+    "raw_transcription": "column 3",
+    "normalized_transcription": "column 4"
+  },
+  "audio_downloaded": true,
+  "original_split_counts": {
+    "train": {
+      "cmn": 3246,
+      "deu": 2987,
+      "eng": 2602,
+      "fin": 2704,
+      "fra": 3193,
+      "ita": 3030,
+      "nld": 2918,
+      "pol": 2841,
+      "por": 2793,
+      "rus": 2562,
+      "spa": 2796,
+      "swe": 2385
+    },
+    "valid": {
+      "cmn": 409,
+      "deu": 363,
+      "eng": 394,
+      "fin": 415,
+      "fra": 289,
+      "ita": 391,
+      "nld": 171,
+      "pol": 338,
+      "por": 386,
+      "rus": 356,
+      "spa": 408,
+      "swe": 330
+    },
+    "test": {
+      "cmn": 945,
+      "deu": 862,
+      "eng": 647,
+      "fin": 918,
+      "fra": 676,
+      "ita": 865,
+      "nld": 364,
+      "pol": 758,
+      "por": 919,
+      "rus": 775,
+      "spa": 908,
+      "swe": 759
+    }
+  },
+  "selection": {
+    "strategy": "shared FLEURS source sentence IDs across all 12 languages, one recording per ID",
+    "seed": 20261221,
+    "ratio": "8:1:1",
+    "per_language": {
+      "train": 240,
+      "valid": 30,
+      "test": 30
+    },
+    "total_per_language": 300,
+    "audio_files_retained": 3600
+  }
+}
